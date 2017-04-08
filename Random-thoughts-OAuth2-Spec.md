@@ -5,7 +5,8 @@
 -- 2. shall verify access token response header
 --     Cache-Control: no-store
 --     Pragma: no-cache
-
+-- 3. maybe an AuthFlow data type which would 
+--    determine response type and grant type
 
 data ResponseType = Code | Token (maybe not support) | ...
 newtype State = ...
