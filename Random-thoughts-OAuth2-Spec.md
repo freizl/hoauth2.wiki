@@ -1,7 +1,7 @@
 ```haskell
 
 -- questions
--- 1. auto generate state if it's missing?
+-- 1. auto generate state if it's missing? NO. let client manage state.
 -- 2. shall verify access token response header
 --     Cache-Control: no-store
 --     Pragma: no-cache
@@ -21,7 +21,7 @@ data AuthorizationCodeRequest = AuthorizationCodeReq
 , state :: Maybe State
 }
 
-data AuthorizationCodeResponse = AuthorizationCodeResponse
+data AuthorizationCodeSuccessResponse = AuthorizationCodeSuccessResponse
 { code :: AuthorizationCode
 , state :: Maybe state
 }
@@ -35,6 +35,8 @@ data AuthorizationCodeErrorResponse = AuthorizationCodeErrorResponse
 , state :: Maybe State
 }
 
+type AuthorizationCodeResponse = Either AuthorizationCodeErrorResponse AuthorizationCodeSuccessResponse
+
 data GrantType = authorization_code | password | refresh_token
 
 data AccessTokenRequest = AccessTokenRequest 
@@ -44,7 +46,7 @@ data AccessTokenRequest = AccessTokenRequest
 , clientId :: Text
 }
 
-data AccessTokenResponse = AccessTokenResponse
+data AccessTokenSuccessResponse = AccessTokenSuccessResponse
 { accessToken :: AccessToken
 , tokenType :: Text?
 , expiresIn :: Number
@@ -60,11 +62,15 @@ data AccessTokenErrorResponse = AccessTokenErrorResponse
 , errorUri :: Maybe URI
 }
 
+type AccessTokenResponse = Either AccessTokenErrorResponse AccessTokenSuccessResponse
+
 data RefreshTokenRequest = RefreshTokenRequest
 { grantType :: GrantType 
 , refreshToken :: RefreshToken
 , scope :: Scope
 }
+
+??? RefreshTokenRequest Success / Error Response
 
 
 ```
