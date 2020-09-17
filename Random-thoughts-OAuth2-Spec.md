@@ -1,3 +1,7 @@
+OAuth2 spec only supports Access Token and Refresh Token
+OIDC spec adds ID Token
+Better to make distinguish.
+
 ```haskell
 
 -- questions
