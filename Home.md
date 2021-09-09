@@ -1,1 +1,1 @@
-Welcome to the hoauth2 wiki!
+- https://github.com/freizl/hoauth2/wiki/Random-thoughts-OAuth2-Spec
