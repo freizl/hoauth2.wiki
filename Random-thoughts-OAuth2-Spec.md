@@ -1,16 +1,22 @@
+## Notes
+
 - OAuth2 spec only supports Access Token and Refresh Token
 - OIDC spec adds ID Token
 - Better to make distinguish.
 
-```haskell
+## To consider
 
--- questions
--- 1. auto generate state if it's missing? NO. let client manage state.
--- 2. shall verify access token response header
---     Cache-Control: no-store
---     Pragma: no-cache
--- 3. maybe an AuthFlow data type which would 
---    determine ResponseType and GrantType
+
+1. auto generate state if it's missing? NO. let client manage state.
+1. shall verify access token response header
+    ```
+    Cache-Control: no-store
+    Pragma: no-cache
+    ```
+1. maybe an AuthFlow data type which would determine ResponseType and GrantType
+
+
+```haskell
 
 data ResponseType = Code | Token (maybe not support) | ...
 newtype State = ...
